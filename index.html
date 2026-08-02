@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashfakur Rahman | Shopify Expert & Web Developer</title>
+  <meta name="description" content="Portfolio of Ashfakur Rahman - Shopify Expert & Web Developer with 1.5+ years of experience and 80+ completed Shopify projects." />
+
+  <!-- Developer Brand AR Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><linearGradient id='bgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%230a0a0f'/><stop offset='100%25' stop-color='%2312131e'/></linearGradient><linearGradient id='textGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2300e5ff'/><stop offset='100%25' stop-color='%23a855f7'/></linearGradient></defs><rect width='128' height='128' rx='32' fill='url(%23bgGrad)' stroke='%2300e5ff' stroke-width='4' stroke-opacity='0.6'/><text x='50%25' y='68%25' font-size='64' font-weight='900' fill='url(%23textGrad)' text-anchor='middle' font-family='sans-serif' letter-spacing='-2'>AR</text></svg>" />
+
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00e5ff',
+              purple: '#a855f7',
+              darkBg: '#0a0a0f',
+              cardBg: '#11131a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS Animation Library CDN -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    
+    /* Glassmorphism Styles */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+    }
+
+    .dark .glass-panel {
+      background: rgba(17, 19, 26, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .light .glass-panel {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-alt {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00e5ff 0%, #0088ff 100%);
+      color: #000;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 229, 255, 0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(0, 229, 255, 0.5);
+      padding: 0.8rem 2rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: #00e5ff;
+    }
+
+    .morph-shape {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: morph 8s ease-in-out infinite;
+    }
+
+    @keyframes morph {
+      0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00e5ff;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen relative overflow-x-hidden transition-colors duration-300 dark:bg-[#0a0a0f] dark:text-white light:bg-slate-50 light:text-slate-900">
+
+  <!-- 3D Particle Canvas Background -->
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0a0a0f] transition-opacity duration-700">
+    <div class="relative mb-6">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-600 shadow-2xl flex items-center justify-center animate-pulse">
+        <i class="fa-solid fa-bag-shopping text-3xl text-black"></i>
+      </div>
+    </div>
+    <h1 class="text-4xl font-extrabold tracking-tight text-white mb-2">
+      Ashfakur<span class="text-cyan-400">.</span>
+    </h1>
+    <p class="text-cyan-400/80 font-mono text-sm tracking-widest uppercase mb-8">Shopify Expert & Developer</p>
+    <div class="w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
+      <div id="loaderBar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 w-0 transition-all duration-300"></div>
+    </div>
+    <span id="loaderText" class="text-xs text-gray-400 font-mono mt-3">0%</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6">
+    <div class="max-w-[1700px] mx-auto px-6 flex justify-between items-center">
+      <a href="#home" id="navLogo" class="text-2xl font-black tracking-tight text-white dark:text-white light:text-gray-900 flex items-center gap-1 transition-all duration-500">
+        Ashfakur<span class="text-cyan-400 text-3xl leading-none">.</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex gap-8 items-center bg-white/5 dark:bg-white/5 light:bg-gray-200/80 px-6 py-2.5 rounded-full backdrop-blur-md border border-white/10 dark:border-white/10 light:border-gray-300 shadow-sm">
+        <a href="#home" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">Home</a>
+        <a href="#about" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">About</a>
+        <a href="#experience" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">Experience</a>
+        <a href="#skills" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#projects" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">Projects</a>
+        <a href="#contact" class="text-sm font-bold uppercase tracking-wider text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-cyan-400 transition-colors">Contact</a>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="themeToggle" class="w-9 h-9 rounded-full bg-white/10 dark:bg-white/10 light:bg-gray-300 flex items-center justify-center text-cyan-400 hover:scale-110 transition-transform">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="themeToggleMobile" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-cyan-400">
+          <i id="themeIconMobile" class="fa-solid fa-moon"></i>
+        </button>
+        <button id="mobileMenuBtn" class="text-white text-2xl focus:outline-none">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-950/95 dark:bg-gray-950/95 light:bg-white/95 backdrop-blur-xl border-b border-white/10 px-6 py-4 space-y-3 mt-4">
+      <a href="#home" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">Home</a>
+      <a href="#about" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">About</a>
+      <a href="#experience" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">Experience</a>
+      <a href="#skills" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">Skills</a>
+      <a href="#projects" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">Projects</a>
+      <a href="#contact" class="block text-gray-300 font-bold uppercase tracking-wider hover:text-cyan-400">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+      
+      <!-- Hero Text Column -->
+      <div class="space-y-6 order-2 lg:order-1" data-aos="fade-right">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Available for Shopify Projects & Custom Store Development</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black leading-tight">
+          Hi, I'm <br />
+          <span class="text-gradient">Ashfakur Rahman</span>
+        </h1>
+
+        <div class="text-2xl md:text-3xl font-bold text-gray-300 h-10 flex items-center gap-1">
+          <span>I am a </span>
+          <span id="typewriter" class="text-cyan-400"></span>
+          <span class="animate-pulse text-cyan-400">|</span>
+        </div>
+
+        <p class="text-gray-400 text-lg max-w-xl leading-relaxed">
+          Passionate <strong class="text-cyan-300 font-bold">Shopify Expert & Web Developer</strong> with <strong class="text-white">1.5+ years of experience</strong>. Built and customized over <strong class="text-white">80+ Shopify stores</strong> (50+ standalone projects), specializing in custom Liquid templates, store speed optimization, and high-converting e-commerce experiences.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#projects" class="btn-primary">
+            View My Projects <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+          <a href="mailto:ashfakgub221@gmail.com" class="btn-outline text-cyan-400 border-cyan-500/50 flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Contact Me
+          </a>
+        </div>
+
+        <div class="flex gap-8 pt-6 items-center">
+          <div>
+            <span class="text-3xl font-black text-cyan-400">80+</span>
+            <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Shopify Projects</p>
+          </div>
+          <div class="h-8 w-px bg-white/20"></div>
+          <div>
+            <span class="text-3xl font-black text-purple-400">50+</span>
+            <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Standalone Projects</p>
+          </div>
+          <div class="h-8 w-px bg-white/20"></div>
+          <div>
+            <span class="text-3xl font-black text-pink-400">1.5+</span>
+            <p class="text-xs uppercase tracking-wider text-gray-400 font-bold">Years Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual / Badge Image -->
+      <div class="flex justify-center lg:justify-end order-1 lg:order-2" data-aos="fade-left">
+        <div class="relative flex items-center justify-center py-4">
+          
+          <!-- Soft Ambient Circular Glow -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/30 via-purple-500/20 to-pink-500/20 blur-3xl rounded-full scale-105 pointer-events-none"></div>
+
+          <!-- Thin & Elegant Circular Avatar Frame -->
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full p-1.5 bg-gradient-to-b from-cyan-400/30 via-purple-500/20 to-transparent border border-cyan-400/30 shadow-[0_10px_40px_rgba(0,229,255,0.2)] glass-panel transition-all duration-500 hover:scale-[1.02] hover:border-cyan-400/60">
+            <div class="w-full h-full rounded-full overflow-hidden bg-gray-900 shadow-xl">
+              <img 
+                src="./public/ashfak.jpg" 
+                alt="Ashfakur Rahman" 
+                class="w-full h-full object-cover object-top transition-all duration-700 hover:scale-105"
+                onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop'"
+              />
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="absolute right-0 top-4 glass-panel p-3.5 rounded-2xl animate-bounce border border-cyan-400/30 shadow-xl bg-gray-950/80 backdrop-blur-md">
+            <span class="text-2xl">🛍️</span>
+          </div>
+          <div class="absolute left-0 bottom-12 glass-panel p-3.5 rounded-2xl animate-bounce delay-300 border border-purple-400/30 shadow-xl bg-gray-950/80 backdrop-blur-md">
+            <span class="text-2xl">⚡</span>
+          </div>
+          <div class="absolute right-4 -bottom-2 glass-panel px-5 py-3 rounded-2xl border border-cyan-400/40 shadow-2xl bg-gray-950/90 backdrop-blur-md">
+            <div class="text-cyan-400 font-black text-xl">50+</div>
+            <div class="text-[10px] text-gray-300 uppercase tracking-widest font-bold">Standalone Projects</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-10 md:py-20 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block mb-2">Discover My Background</span>
+      <h2 class="text-5xl md:text-6xl font-black tracking-tight">
+        About <span class="text-gradient">Me</span>
+      </h2>
+    </div>
+
+    <!-- Bento Grid Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+      <!-- Main Bio Card -->
+      <div class="bento-box glass-panel md:col-span-2 lg:col-span-2 p-8 md:p-10 flex flex-col justify-center space-y-4" data-aos="fade-right">
+        <h3 class="text-3xl font-black text-white">
+          Dedicated <span class="text-cyan-400">Shopify Expert</span> & Web Developer
+        </h3>
+        <p class="text-gray-300 text-lg leading-relaxed">
+          I completed my <strong class="text-white font-semibold">B.Sc. in Computer Science & Engineering</strong> from <strong class="text-cyan-300 font-semibold">Green University of Bangladesh</strong>.
+        </p>
+        <p class="text-gray-300 text-lg leading-relaxed">
+          Currently, I work as a <strong class="text-white font-semibold">Shopify Developer</strong> at <strong class="text-purple-300 font-semibold">Softvence Agency (Betopia Group)</strong> since November. Prior to this, I completed a <strong class="text-white">3-month internship at Robo Tech Valley</strong>.
+        </p>
+        <p class="text-gray-300 text-lg leading-relaxed">
+          With <strong class="text-cyan-400 font-bold">1.5+ years of experience</strong>, I have executed <strong class="text-white font-bold">50+ standalone projects</strong> and contributed to over <strong class="text-white font-bold">80+ total Shopify store projects</strong>, building responsive, optimized, and high-converting store solutions.
+        </p>
+      </div>
+
+      <!-- Bento Box 1: University -->
+      <div class="glass-panel p-8 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform border-t-4 border-t-cyan-500" data-aos="fade-up">
+        <div class="w-16 h-16 rounded-full bg-cyan-900/40 flex items-center justify-center mb-4 text-cyan-400 text-2xl">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-1">Green University</h4>
+        <p class="text-sm text-cyan-400 font-semibold uppercase tracking-wider">B.Sc. in CSE</p>
+      </div>
+
+      <!-- Bento Box 2: Softvence -->
+      <div class="glass-panel p-8 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform border-t-4 border-t-purple-500" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-16 h-16 rounded-full bg-purple-900/40 flex items-center justify-center mb-4 text-purple-400 text-2xl">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-1">Softvence Agency</h4>
+        <p class="text-sm text-purple-400 font-semibold uppercase tracking-wider">Betopia Group (Shopify Dev)</p>
+      </div>
+
+      <!-- Bento Box 3: Robo Tech Valley -->
+      <div class="glass-panel p-8 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform border-t-4 border-t-pink-500" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-16 h-16 rounded-full bg-pink-900/40 flex items-center justify-center mb-4 text-pink-400 text-2xl">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-1">Robo Tech Valley</h4>
+        <p class="text-sm text-pink-400 font-semibold uppercase tracking-wider">3 Months Internship</p>
+      </div>
+
+      <!-- Bento Box 4: Total Projects -->
+      <div class="glass-panel p-8 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform border-t-4 border-t-blue-500" data-aos="fade-up" data-aos-delay="300">
+        <div class="w-16 h-16 rounded-full bg-blue-900/40 flex items-center justify-center mb-4 text-blue-400 text-2xl">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <h4 class="text-3xl font-black text-white mb-1">80+</h4>
+        <p class="text-sm text-blue-400 font-semibold uppercase tracking-wider">Shopify Stores Built</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE TIMELINE SECTION -->
+  <section id="experience" class="py-10 md:py-20 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block mb-2">My Work Journey</span>
+      <h2 class="text-5xl md:text-6xl font-black tracking-tight">
+        Professional <span class="text-gradient">Experience</span>
+      </h2>
+    </div>
+
+    <div class="relative border-l-2 border-cyan-500/30 ml-4 md:ml-12 space-y-12">
+      
+      <!-- Experience 1 -->
+      <div class="relative pl-8 md:pl-12" data-aos="fade-left">
+        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_15px_#00e5ff] border-2 border-black"></div>
+        <div class="glass-panel p-8 hover:border-cyan-500/50 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-black text-white">Shopify Developer</h3>
+              <p class="text-purple-400 font-bold text-lg mt-1">Softvence Agency (Betopia Group)</p>
+            </div>
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-cyan-900/40 text-cyan-300 text-sm font-bold border border-cyan-800 mt-2 md:mt-0">
+              Nov 2025 – Present (Mohakhali, Dhaka)
+            </span>
+          </div>
+          <ul class="text-gray-300 space-y-2 leading-relaxed list-disc list-inside">
+            <li>Developing responsive Shopify store layouts using HTML, CSS, JavaScript, and Liquid templates.</li>
+            <li>Exporting, validating, and managing large product inventories and sales data for international clients.</li>
+            <li>Collaborating with cross-functional teams to implement custom features and optimize store performance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Experience 2 -->
+      <div class="relative pl-8 md:pl-12" data-aos="fade-left" data-aos-delay="150">
+        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-400 shadow-[0_0_15px_#a855f7] border-2 border-black"></div>
+        <div class="glass-panel p-8 hover:border-purple-500/50 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-black text-white">Shopify Developer Intern</h3>
+              <p class="text-purple-400 font-bold text-lg mt-1">Robo Tech Valley</p>
+            </div>
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-purple-900/40 text-purple-300 text-sm font-bold border border-purple-800 mt-2 md:mt-0">
+              3 Months Internship
+            </span>
+          </div>
+          <p class="text-gray-300 leading-relaxed">
+            Completed a comprehensive 3-month internship gaining hands-on expertise in frontend development, Shopify store setup, Liquid component styling, and client store customization.
+          </p>
+        </div>
+      </div>
+
+      <!-- Experience 3: Education -->
+      <div class="relative pl-8 md:pl-12" data-aos="fade-left" data-aos-delay="300">
+        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-pink-400 shadow-[0_0_15px_#ec4899] border-2 border-black"></div>
+        <div class="glass-panel p-8 hover:border-pink-500/50 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-black text-white">B.Sc. in Computer Science & Engineering</h3>
+              <p class="text-purple-400 font-bold text-lg mt-1">Green University of Bangladesh</p>
+            </div>
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-pink-900/40 text-pink-300 text-sm font-bold border border-pink-800 mt-2 md:mt-0">
+              B.Sc. Completed (2022 – 2026)
+            </span>
+          </div>
+          <p class="text-gray-300 leading-relaxed">
+            Graduated with a strong foundation in computer science core subjects, web technologies, software engineering, algorithms, database management systems, and data analysis.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="py-10 md:py-20 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block mb-2">Technical Proficiency</span>
+      <h2 class="text-5xl md:text-6xl font-black tracking-tight">
+        My <span class="text-gradient">Skills</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" data-aos="fade-up">
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-shopify text-4xl text-green-400 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Shopify</h4>
+        <p class="text-xs text-gray-400 mt-1">Liquid / Themes</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-html5 text-4xl text-orange-500 mb-3"></i>
+        <h4 class="font-bold text-white text-base">HTML5 & CSS3</h4>
+        <p class="text-xs text-gray-400 mt-1">Responsive Web</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-js text-4xl text-yellow-400 mb-3"></i>
+        <h4 class="font-bold text-white text-base">JavaScript</h4>
+        <p class="text-xs text-gray-400 mt-1">ES6+ / DOM</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-react text-4xl text-cyan-400 mb-3"></i>
+        <h4 class="font-bold text-white text-base">React.js</h4>
+        <p class="text-xs text-gray-400 mt-1">Frontend UI</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-python text-4xl text-blue-400 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Python</h4>
+        <p class="text-xs text-gray-400 mt-1">Data Analysis</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-solid fa-database text-4xl text-blue-500 mb-3"></i>
+        <h4 class="font-bold text-white text-base">SQL / MySQL</h4>
+        <p class="text-xs text-gray-400 mt-1">Databases</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-solid fa-file-excel text-4xl text-emerald-500 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Advanced Excel</h4>
+        <p class="text-xs text-gray-400 mt-1">VLOOKUP / Pivot</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-solid fa-chart-pie text-4xl text-yellow-500 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Power BI</h4>
+        <p class="text-xs text-gray-400 mt-1">Analytics</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-git-alt text-4xl text-orange-600 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Git & GitHub</h4>
+        <p class="text-xs text-gray-400 mt-1">Version Control</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-wordpress text-4xl text-blue-400 mb-3"></i>
+        <h4 class="font-bold text-white text-base">WordPress</h4>
+        <p class="text-xs text-gray-400 mt-1">CMS Customization</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-brands fa-wix text-4xl text-white mb-3"></i>
+        <h4 class="font-bold text-white text-base">Wix</h4>
+        <p class="text-xs text-gray-400 mt-1">Web Design</p>
+      </div>
+
+      <div class="glass-panel p-6 text-center hover:border-cyan-400/50 transition-all hover:scale-105">
+        <i class="fa-solid fa-gauge-high text-4xl text-cyan-300 mb-3"></i>
+        <h4 class="font-bold text-white text-base">Page Speed</h4>
+        <p class="text-xs text-gray-400 mt-1">Optimization</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="py-10 md:py-20 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block mb-2">Selected Works</span>
+      <h2 class="text-5xl md:text-6xl font-black tracking-tight mb-8">
+        Featured <span class="text-gradient-alt">Projects</span>
+      </h2>
+
+      <!-- Search Box & Categories -->
+      <div class="max-w-md mx-auto mb-8">
+        <div class="relative">
+          <input id="searchInput" type="text" placeholder="Search projects by name or keyword..." class="w-full bg-white/5 border border-white/10 rounded-full px-6 py-3 pl-12 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400 transition-colors" />
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div id="filterContainer" class="flex flex-wrap justify-center gap-3 mb-10">
+        <button class="filter-btn active px-6 py-2 rounded-full font-medium text-sm transition-all bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg scale-105" data-category="All">All</button>
+        <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10" data-category="E-commerce">E-commerce</button>
+        <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10" data-category="Healthcare">Healthcare</button>
+        <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10" data-category="Business / Lead Generation">Business</button>
+      </div>
+    </div>
+
+    <!-- Projects Grid Container -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Dynamically injected via JavaScript -->
+    </div>
+
+    <!-- Load More Controls -->
+    <div class="text-center mt-12">
+      <p id="projectCountText" class="text-gray-400 text-sm mb-4"></p>
+      <button id="loadMoreBtn" class="btn-outline px-8 py-3 rounded-full hidden">
+        Load More Projects <i class="fa-solid fa-chevron-down ml-2"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-10 md:py-20 px-6 max-w-[1700px] mx-auto relative z-10">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm block mb-2">Let's Connect</span>
+      <h2 class="text-5xl md:text-6xl font-black tracking-tight">
+        Get In <span class="text-gradient">Touch</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      
+      <!-- Contact Info Cards -->
+      <div class="space-y-6" data-aos="fade-right">
+        <div class="glass-panel p-8 flex items-start gap-6 hover:border-cyan-500/50 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-900/40 flex items-center justify-center text-cyan-400 text-2xl border border-cyan-800">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-white mb-1">Email Me</h4>
+            <a href="mailto:ashfakgub221@gmail.com" class="text-gray-300 hover:text-cyan-400 text-lg transition-colors font-medium">ashfakgub221@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 flex items-start gap-6 hover:border-purple-500/50 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-purple-900/40 flex items-center justify-center text-purple-400 text-2xl border border-purple-800">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-white mb-1">Call / WhatsApp</h4>
+            <a href="tel:01783093320" class="text-gray-300 hover:text-purple-400 text-lg transition-colors font-medium">+880 1783093320</a>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 flex items-start gap-6 hover:border-pink-500/50 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-pink-900/40 flex items-center justify-center text-pink-400 text-2xl border border-pink-800">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-white mb-1">Location</h4>
+            <p class="text-gray-300 text-lg font-medium">Mirpur, Dhaka, Bangladesh</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Form -->
+      <div class="glass-panel p-8 md:p-10" data-aos="fade-left">
+        <form id="contactForm" class="space-y-6">
+          <div id="formFeedback" class="hidden p-4 rounded-xl text-sm font-bold"></div>
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Your Name</label>
+            <input id="contactName" name="name" type="text" required placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Your Email</label>
+            <input id="contactEmail" name="email" type="email" required placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Message</label>
+            <textarea id="contactMessage" name="message" required rows="4" placeholder="Discuss your Shopify project..." class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors resize-none"></textarea>
+          </div>
+          <button id="submitBtn" type="submit" class="w-full btn-primary py-4">
+            <span>Send Message</span> <i class="fa-solid fa-paper-plane ml-2"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-12 relative z-10 bg-black/40 backdrop-blur-xl">
+    <div class="max-w-[1700px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-2xl font-black text-white">Ashfakur<span class="text-cyan-400">.</span></h3>
+        <p class="text-gray-400 text-sm mt-1">Shopify Expert & Web Developer</p>
+      </div>
+      <p class="text-gray-500 text-sm font-medium">
+        © <span id="year"></span> Ashfakur Rahman. All rights reserved.
+      </p>
+      <div class="flex gap-4">
+        <a href="https://linkedin.com/in/ashfak-ai" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400 transition-colors" title="LinkedIn Profile">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/ashfak-g" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400 transition-colors" title="GitHub Profile">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="mailto:ashfakgub221@gmail.com" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400 transition-colors" title="Email Ashfak">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded All Portfolio Projects Data & Application Logic -->
+  <script>
+    const projectsData = [
+      { id: 53, title: "iBlue Labs", category: "E-commerce", description: "Shopify store for a premium wellness brand featuring bold visuals, trust-focused sections, and a high-converting supplement product layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/ibluelabs.png", liveLink: "https://www.ibluelabs.co.uk/" },
+      { id: 52, title: "Ferri Fashion Store", category: "E-commerce", description: "Shopify store for a luxury fashion brand featuring elegant design, refined aesthetics, and a clean, high-end shopping experience.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/ferri.png", liveLink: "https://ferri-9103.myshopify.com/" },
+      { id: 51, title: "5 Star Magnets", category: "E-commerce", description: "Shopify store for a custom sports magnet brand featuring personalized products, strong visual storytelling, and a conversion-focused layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/5star-magnets.png", liveLink: "https://5-star-magnets-2.myshopify.com/" },
+      { id: 50, title: "RoaVO Shop", category: "E-commerce", description: "Shopify store for a voice-over apparel brand featuring lifestyle-driven design, niche-focused branding, and a conversion-optimized product layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/roavoshop.png", liveLink: "https://www.roavoshop.com/" },
+      { id: 49, title: "Lorenzé Beauty Box", category: "E-commerce", description: "Shopify store for a premium beauty brand, featuring bundle offers, product-focused layout, and a luxury conversion-driven design.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/lorenze.png", liveLink: "https://shop.hairlohne.de/" },
+      { id: 48, title: "Expedition Rally", category: "E-commerce", description: "Shopify store for a motorcycle adventure brand, featuring tour packages, bold visuals, and a conversion-focused booking layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/expedition-rally.png", liveLink: "https://expeditionrally.com/" },
+      { id: 47, title: "Winomma", category: "E-commerce", description: "Shopify store for a macadamia-based food brand, featuring bold visuals, storytelling sections, and a product-focused layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/winomma.png", liveLink: "https://winomma.io/" },
+      { id: 46, title: "ARMRA Skincare", category: "E-commerce", description: "Shopify store for a skincare brand, featuring product-focused landing pages, ingredient highlights, and a clean conversion-driven layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/armra.png", liveLink: "https://armra-colostrum.myshopify.com/" },
+      { id: 45, title: "Blank Club", category: "E-commerce", description: "Shopify store for a minimal apparel brand, featuring clean design, bundle products, and a simple conversion-focused layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/blank-club.png", liveLink: "https://blank-club.myshopify.com/" },
+      { id: 44, title: "BloomShine Florist", category: "E-commerce", description: "Shopify store for a flower and gift brand, featuring collection-based shopping, occasion-based categories, and a clean conversion-focused layout.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/bloomshine.png", liveLink: "https://bloomshine.sg/" },
+      { id: 43, title: "Dizzy Doodle Apparel", category: "E-commerce", description: "Shopify store for Dizzy Doodle Apparel, a fun and lifestyle-driven apparel brand designed for dog lovers.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/dizzy-doodle.png", liveLink: "https://dizzydoodleapparel.com/" },
+      { id: 42, title: "RenewedMind Co.", category: "E-commerce", description: "Shopify store for RenewedMind Co., a premium wellness and supplement brand focused on mental clarity and stress relief.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/RenewedMind.png", liveLink: "https://feguqf-gf.myshopify.com/" },
+      { id: 41, title: "FODN Commercial Furniture", category: "E-commerce", description: "Shopify store for FODN, specializing in commercial and hospitality furniture including seating and tables.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/fodn-furniture.png", liveLink: "https://siediti.com.au/" },
+      { id: 40, title: "Essence of Peace", category: "E-commerce", description: "Shopify store for Essence of Peace, specializing in premium home fragrance diffusers and essential oil blends.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/essence-of-peace.png", liveLink: "https://essenceofpeace.co.uk" },
+      { id: 39, title: "Wolle4You", category: "E-commerce", description: "Shopify store for Wolle4You, specializing in premium yarns, knitting materials, and wool-based crafting supplies.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/wolle4you.png", liveLink: "https://wolle4you.de" },
+      { id: 38, title: "BIG D Energy", category: "E-commerce", description: "Shopify store for BIG D Energy, specializing in premium testosterone support supplements.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/big-d-energy.png", liveLink: "https://bg-d-energy.myshopify.com/" },
+      { id: 37, title: "Soniva Ultrasonic Cleaner", category: "E-commerce", description: "Shopify store for Soniva, specializing in ultrasonic cleaning machines for jewelry and accessories.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/soniva.png", liveLink: "https://dosetrack.myshopify.com" },
+      { id: 36, title: "OGH Auto Parts", category: "E-commerce", description: "Shopify store for OGH Auto Parts, specializing in OEM and performance auto parts for various vehicle brands.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/ogh-auto-parts.png", liveLink: "https://jv0c9tqt4dmzrvmu-96131580199.shopifypreview.com/" },
+      { id: 35, title: "AMONE Fragrance", category: "E-commerce", description: "Shopify store for AMONE Fragrance, specializing in modern luxury-inspired fragrance collections.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/amone.png", liveLink: "https://r2vhgb-1e.myshopify.com/" },
+      { id: 34, title: "Varotis POS Solutions", category: "E-commerce", description: "Shopify store for Varotis, specializing in POS systems, payment terminals, and business operation tools.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/varotis.png", liveLink: "https://varotis.com" },
+      { id: 33, title: "Anush Scales", category: "Business / Lead Generation", description: "High-converting business website for Anush Scales, focused on Google Ads management and lead generation.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/anush-scales.png", liveLink: "https://anushscales.com" },
+      { id: 32, title: "Caring Gate", category: "E-commerce", description: "Shopify store for Caring Gate, specializing in mobility aids, elderly support products, and daily living tools.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/caring-gate.png", liveLink: "https://caring-gate-2.myshopify.com/" },
+      { id: 31, title: "LYQORA Fragrance", category: "E-commerce", description: "Shopify store for LYQORA Fragrance, featuring premium lifestyle-focused product storytelling for luxury fragrances.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/lyqora.png", liveLink: "https://lyqorahome.de" },
+      { id: 30, title: "Little Blue Pigeon Bookstore", category: "E-commerce", description: "Shopify store for Little Blue Pigeon Bookstore, featuring curated book collections and event management.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/little-blue-pigeon.png", liveLink: "https://littlebluepigeonbooks.com" },
+      { id: 29, title: "Strutivo", category: "E-commerce", description: "Shopify store for Strutivo, specializing in professional masking solutions, painting tools, and surface protection.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/strutivo.png", liveLink: "https://strutivo.de" },
+      { id: 28, title: "Health Fire Ice", category: "E-commerce", description: "Shopify store for Health Fire Ice, specializing in cold plunge tubs, saunas, and home wellness equipment.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/health-fire-ice.png", liveLink: "https://healthfireice.com" },
+      { id: 27, title: "Masonic Jewellery", category: "E-commerce", description: "Shopify store for Masonic Jewellery, featuring premium Masonic rings, pendants, pins, and accessories.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/masonic.png", liveLink: "https://masonic-jewellery.myshopify.com/" },
+      { id: 26, title: "Furroow", category: "E-commerce", description: "Shopify store for Furroow, specializing in personalized dog tags and pet accessories.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/furroow.png", liveLink: "https://furroow.nl" },
+      { id: 24, title: "Burlap & Oak", category: "E-commerce", description: "Shopify store for Burlap & Oak, showcasing handcrafted furniture with a refined rustic aesthetic.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/bur.png", liveLink: "https://burlapandoak.com/" },
+      { id: 23, title: "Cross Woven", category: "E-commerce", description: "Shopify store for Cross Woven, featuring faith-inspired apparel and modern curated collections.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/cross.png", liveLink: "https://crosswoven.shop/" },
+      { id: 22, title: "Pop Chic Activewear", category: "E-commerce", description: "Shopify store for Pop Chic Activewear, featuring clean lifestyle design and trending products.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/Make.jfif", liveLink: "https://zpe8gw-10.myshopify.com/" },
+      { id: 21, title: "Muffits", category: "E-commerce", description: "Shopify store for Muffits, featuring bold branding, vibrant visuals, and custom product sections.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/muffits.jfif", liveLink: "https://en84v8v903z8v10n-51445301420.shopifypreview.com/" },
+      { id: 20, title: "Panama Blue", category: "E-commerce", description: "Shopify store for Panama Blue, featuring immersive visual storytelling and premium product presentation.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/panama.jfif", liveLink: "https://twvzvf-i0.myshopify.com/" },
+      { id: 19, title: "Koffee Lane", category: "E-commerce", description: "Shopify store for Koffee Lane, featuring vibrant product galleries and mobile optimization.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/coffee.png", liveLink: "https://coffeelane0.myshopify.com/" },
+      { id: 18, title: "Sofi Swim", category: "E-commerce", description: "Shopify store for Sofi Swim, featuring vibrant product galleries and user-friendly navigation.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/sofi.jpeg", liveLink: "https://sofi-swim-2.myshopify.com/" },
+      { id: 17, title: "Vue 362", category: "E-commerce", description: "Developed Vue 362 Shopify store with custom theme enhancements and responsive layouts.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/eye.jpeg", liveLink: "https://vue-362.myshopify.com/" },
+      { id: 16, title: "Shop Giselle", category: "E-commerce", description: "Shopify store for Shop Giselle, focusing on elegant design and easy product discovery.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/giselle.png", liveLink: "https://shopgiselle.com/" },
+      { id: 15, title: "Strong Roots Brand", category: "E-commerce", description: "Custom Shopify solution for Strong Roots Brand, with branded visuals and product filtering.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/strong.png", liveLink: "https://strongrootsbrand.com/" },
+      { id: 14, title: "Water Quality USA", category: "E-commerce", description: "Shopify store for Water Quality USA, providing a clean interface for water testing products.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/water.png", liveLink: "https://waterqualityusa.myshopify.com/" },
+      { id: 12, title: "Kitfix", category: "E-commerce", description: "Shopify e-commerce solution for Kitfix, featuring dynamic product listings and mobile-friendly design.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/kitfix.png", liveLink: "https://kitfix.com/" },
+      { id: 11, title: "Ascend Physique of a God", category: "E-commerce", description: "Custom Shopify store for Ascend Physique of a God, with tailored product pages and branding.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/ascend.jpg", liveLink: "https://ascendphysiqueofagod.store/" },
+      { id: 10, title: "Rumizii", category: "E-commerce", description: "Developed a Shopify store for Rumizii UK, implementing custom layouts and responsive design.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/rumizi.png", liveLink: "https://rumizii.co.uk/" },
+      { id: 9, title: "Sperax", category: "E-commerce", description: "Shopify-based e-commerce platform for Sperax, focusing on brand-centric design.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/sparex.png", liveLink: "https://sperax.com/" },
+      { id: 8, title: "ITS Phase", category: "E-commerce", description: "A modern Shopify store for ITS Phase, featuring custom theme development and optimized product pages.", techStack: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"], image: "./public/phase.png", liveLink: "https://itsphase.com/" },
+      { id: 2, title: "Integrated Healthcare Support System", category: "Healthcare", description: "Secure healthcare system for user access, doctor appointments, digital records, and face verification.", techStack: ["React", "Next.js", "Node.js", "MySQL"], image: "./public/ihss.png", liveLink: "" },
+      { id: 1, title: "Green Healthcare", category: "Healthcare", description: "Developed with React and Firebase, featuring user auth, responsive layout, and health resources.", techStack: ["React", "Firebase"], image: "./public/green.png", liveLink: "https://health-fairs-664ee.web.app/" }
+    ];
+
+    // Setup Application State & Render Logic
+    let currentCategory = "All";
+    let searchQuery = "";
+    let visibleLimit = 8;
+
+    // DOM References
+    const grid = document.getElementById("projectsGrid");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const countText = document.getElementById("projectCountText");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderProjects() {
+      grid.innerHTML = "";
+
+      let filtered = projectsData.filter(p => {
+        const matchesCategory = currentCategory === "All" || p.category === currentCategory;
+        const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              p.techStack.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesCategory && matchesSearch;
+      });
+
+      const sliced = filtered.slice(0, visibleLimit);
+
+      if (sliced.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-gray-400">
+            <i class="fa-solid fa-folder-open text-5xl mb-4 text-cyan-400/50"></i>
+            <p class="text-xl font-bold">No projects found matching your criteria.</p>
+          </div>
+        `;
+        countText.innerText = "";
+        loadMoreBtn.classList.add("hidden");
+        return;
+      }
+
+      sliced.forEach((project, idx) => {
+        const card = document.createElement("div");
+        card.className = "glass-panel flex flex-col overflow-hidden group hover:border-cyan-500/50 transition-all hover:-translate-y-2 relative";
+        
+        card.innerHTML = `
+          <div class="h-48 relative overflow-hidden bg-gray-900">
+            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1556742049-0a670fc40782?q=80&w=400'" />
+            <span class="absolute top-3 right-3 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-[10px] font-bold text-cyan-300 uppercase tracking-wider border border-white/10">
+              ${project.category}
+            </span>
+          </div>
+
+          <div class="p-6 flex flex-col flex-grow bg-gray-900/60">
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors line-clamp-1">${project.title}</h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2 leading-relaxed">${project.description}</p>
+            
+            <div class="flex flex-wrap gap-1.5 mb-6 mt-auto">
+              ${project.techStack.map(tech => `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-900/40 text-cyan-300 border border-cyan-800">${tech}</span>`).join('')}
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex justify-between items-center mt-auto">
+              ${project.liveLink ? 
+                `<a href="${project.liveLink}" target="_blank" class="text-sm font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-2">
+                  View Live <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>` : 
+                `<span class="text-xs text-gray-500">Private Project</span>`
+              }
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      countText.innerText = `Showing ${sliced.length} of ${filtered.length} projects`;
+
+      if (filtered.length > visibleLimit) {
+        loadMoreBtn.classList.remove("hidden");
+      } else {
+        loadMoreBtn.classList.add("hidden");
+      }
+    }
+
+    // Category Filter Event Handlers
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10";
+        });
+        btn.className = "filter-btn active px-6 py-2 rounded-full font-medium text-sm transition-all bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg scale-105";
+        currentCategory = btn.dataset.category;
+        visibleLimit = 8;
+        renderProjects();
+      });
+    });
+
+    // Search Input Event Handler
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      visibleLimit = 8;
+      renderProjects();
+    });
+
+    // Load More Button
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += 8;
+      renderProjects();
+    });
+
+    // Preloader Logic
+    window.addEventListener("load", () => {
+      let percent = 0;
+      const interval = setInterval(() => {
+        percent += 5;
+        document.getElementById("loaderBar").style.width = percent + "%";
+        document.getElementById("loaderText").innerText = percent + "%";
+        if (percent >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            const preloader = document.getElementById("preloader");
+            preloader.style.opacity = "0";
+            setTimeout(() => preloader.style.display = "none", 700);
+            AOS.init({ duration: 800, once: true });
+          }, 300);
+        }
+      }, 30);
+    });
+
+    // Typewriter Effect
+    const words = ["Shopify Expert", "Shopify Developer", "Frontend Developer", "E-Commerce Specialist"];
+    let wordIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function typeEffect() {
+      const target = document.getElementById("typewriter");
+      const currentWord = words[wordIdx];
+
+      if (!isDeleting && charIdx <= currentWord.length) {
+        target.innerText = currentWord.substring(0, charIdx);
+        charIdx++;
+        setTimeout(typeEffect, 100);
+      } else if (isDeleting && charIdx >= 0) {
+        target.innerText = currentWord.substring(0, charIdx);
+        charIdx--;
+        setTimeout(typeEffect, 50);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) wordIdx = (wordIdx + 1) % words.length;
+        setTimeout(typeEffect, isDeleting ? 2000 : 500);
+      }
+    }
+    typeEffect();
+
+    // Dark/Light Theme Toggle Logic
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeToggleMobile = document.getElementById("themeToggleMobile");
+
+    function toggleTheme() {
+      if (document.documentElement.classList.contains("dark")) {
+        document.documentElement.classList.remove("dark");
+        document.documentElement.classList.add("light");
+        themeIcon.className = "fa-solid fa-sun";
+      } else {
+        document.documentElement.classList.remove("light");
+        document.documentElement.classList.add("dark");
+        themeIcon.className = "fa-solid fa-moon";
+      }
+    }
+    themeToggleBtn.addEventListener("click", toggleTheme);
+    themeToggleMobile.addEventListener("click", toggleTheme);
+
+    // Hide Header Logo on Scroll (Only Floating Navbar Menu Stays Visible)
+    window.addEventListener("scroll", () => {
+      const logo = document.getElementById("navLogo");
+      if (logo) {
+        if (window.scrollY > 80) {
+          logo.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
+        } else {
+          logo.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
+        }
+      }
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      const menu = document.getElementById("mobileMenu");
+      menu.classList.toggle("hidden");
+    });
+
+    // Contact Form AJAX Handler using FormSubmit
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("formFeedback");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById("contactName").value;
+      const email = document.getElementById("contactEmail").value;
+      const message = document.getElementById("contactMessage").value;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Sending...</span> <i class="fa-solid fa-spinner animate-spin ml-2"></i>`;
+      feedback.className = "hidden";
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/ashfakgub221@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: "New Portfolio Inquiry from " + name
+          })
+        });
+
+        if (response.ok) {
+          feedback.className = "p-4 rounded-xl text-sm font-bold bg-emerald-900/60 text-emerald-300 border border-emerald-700 block";
+          feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Message Sent! <strong>Note:</strong> Check your Gmail (Spam/Promotions) for FormSubmit's 1-click Activation email to start receiving messages directly.`;
+          form.reset();
+        } else {
+          throw new Error("Submission error");
+        }
+      } catch (err) {
+        feedback.className = "p-4 rounded-xl text-sm font-bold bg-red-900/60 text-red-300 border border-red-700 block";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> Could not send email via server. Please write directly to ashfakgub221@gmail.com`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane ml-2"></i>`;
+      }
+    });
+
+    // Dynamic Year
+    document.getElementById("year").innerText = new Date().getFullYear();
+
+    // Initial Project Render
+    renderProjects();
+
+    // Canvas Background Particles Animation
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 60 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2 + 1,
+      dx: (Math.random() - 0.5) * 0.5,
+      dy: (Math.random() - 0.5) * 0.5
+    }));
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(0, 229, 255, 0.4)";
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>

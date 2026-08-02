@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#12131e"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Shield Base -->
+  <rect width="128" height="128" rx="32" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="4"/>
+  <!-- Subtle Glow Effect -->
+  <circle cx="64" cy="64" r="40" fill="#00e5ff" opacity="0.1" filter="blur(10px)"/>
+  <!-- Brand Letter AR -->
+  <text x="50%" y="68%" font-size="64" font-weight="900" fill="url(#textGrad)" text-anchor="middle" font-family="'Outfit', system-ui, -apple-system, sans-serif" letter-spacing="-2">AR</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "name": "Ashfakur Rahman",
+  "email": "ashfakgub221@gmail.com",
+  "phone": "01783093320",
+  "current_location": "Mirpur, Dhaka, Bangladesh",
+  "links": {
+    "linkedin": "https://linkedin.com/in/ashfak-ai",
+    "github": "https://github.com/ashfak-g"
+  },
+  "profile": "Passionate Shopify Expert & Web Developer with 1.5+ years of experience. Graduated in Computer Science & Engineering from Green University of Bangladesh (CGPA 2.93). Completed a 3-month internship at Robo Tech Valley and currently working as a Shopify Developer at Softvence Agency (Betopia Group). Experienced in building 80+ Shopify stores (50+ standalone projects) using Liquid, custom theme sections, and speed optimization.",
+  "current_position": {
+    "role": "Shopify Developer",
+    "company": "Softvence Agency (Betopia Group)",
+    "start_date": "November 2025",
+    "status": "Currently Working",
+    "responsibilities": [
+      "Develop responsive Shopify store layouts using HTML, CSS, JavaScript, and Liquid templates",
+      "Manage, clean, and validate large product inventories and sales data",
+      "Implement Shopify theme customization, performance optimization, and custom sections",
+      "Collaborate with international clients to build conversion-driven e-commerce stores"
+    ]
+  },
+  "education": [
+    {
+      "degree": "B.Sc. in Computer Science and Engineering",
+      "institute": "Green University of Bangladesh",
+      "cgpa": "2.93",
+      "years": "01/2022 – 01/2026",
+      "city": "Dhaka, Bangladesh"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Shopify Developer",
+      "org": "Softvence Agency (Betopia Group)",
+      "years": "November 2025 – Present",
+      "city": "Mohakhali, Dhaka, Bangladesh",
+      "highlights": [
+        "Develop custom Shopify themes, sections, and Liquid features",
+        "Clean, analyze, and structure large product datasets",
+        "Optimize web performance and deliver high-converting e-commerce stores"
+      ]
+    },
+    {
+      "role": "Shopify Developer Intern",
+      "org": "Robo Tech Valley",
+      "years": "3 Months Internship",
+      "city": "Dhaka, Bangladesh",
+      "highlights": [
+        "Hands-on web development and Shopify store design",
+        "Frontend customization and theme layout optimization"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "stats": [
+      { "label": "Years Experience", "value": "1.5+" },
+      { "label": "Shopify Projects", "value": "80+" },
+      { "label": "Standalone Projects", "value": "50+" }
+    ],
+    "socialLinks": [
+      { "platform": "linkedin", "url": "https://linkedin.com/in/ashfak-ai" },
+      { "platform": "github", "url": "https://github.com/ashfak-g" }
+    ]
+  }
+]
